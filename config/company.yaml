@@ -1,0 +1,124 @@
+// The ONLY company-specific file in this plugin.
+// Everything else is generic. That is deliberate.
+//
+// Run the `setup` skill and it will interview you and fill this in.
+// Leave a field as [fill in] and the system will ask rather than guess.
+// See company.example.yaml for a completed example.
+
+company:
+  name: "[fill in]"
+  one_liner: "[fill in — what it does, in one sentence]"
+  what_we_sell: "[fill in]"
+  website: "[fill in]"
+  stage: "[fill in — pre-launch | launched | scaling]"
+  timezone: "[fill in — e.g. Africa/Lagos]"
+  working_hours: "[fill in — e.g. 09:00-18:00]"
+  currency: "[fill in]"
+
+audience:
+  primary:
+    who: "[fill in — role, company size or demographic]"
+    problem_we_solve: "[fill in]"
+    buying_trigger: "[fill in — what makes them act]"
+    where_they_are: "[fill in — which platforms, communities, publications]"
+  secondary:
+    who: "[fill in, or 'none']"
+    problem_we_solve: ""
+  never_sell_to: "[fill in — who is explicitly out of scope]"
+  deal_size: "[fill in, or 'n/a']"
+  sales_cycle: "[fill in, or 'n/a']"
+
+positioning:
+  wedge: "[fill in — the ONE thing we own that competitors do not]"
+  proof: "[fill in — the evidence for that claim]"
+  competitors: []
+  do_not_say: "[fill in — claims we cannot substantiate, topics we avoid]"
+
+voice:
+  spelling: british            # british | american
+  tone: "[fill in — three words]"
+  we_say: "[fill in — words and phrases we use]"
+  banned_words: "[fill in — words and phrases we never use]"
+  email_signoff: "[fill in]"
+  reference_accounts: []       # accounts whose tone is a good model
+
+pillars:                       # must match the Pillar options in the Content Calendar
+  - name: Education
+    intent: "[fill in — what this pillar is for]"
+    share: 30                  # percent of output
+  - name: Proof / case study
+    intent: ""
+    share: 20
+  - name: Point of view
+    intent: ""
+    share: 20
+  - name: Product
+    intent: ""
+    share: 20
+  - name: Company news
+    intent: ""
+    share: 10
+
+channels:
+  - platform: "[fill in]"
+    handle: "[fill in]"
+    purpose: "[fill in — what this channel is FOR; must differ per channel]"
+    cadence: "[fill in — e.g. 3 per week]"
+    publishing: "[fill in — scheduled | manual]"
+    notes: ""
+
+workspace:
+  notion_os_page: "[fill in — URL of your duplicated Operating System page]"
+  content_calendar_db: "[fill in]"
+  knowledge_base_db: "[fill in]"
+  tasks_db: "[fill in]"
+  contacts_db: "[fill in]"
+  automation_registry_db: "[fill in]"
+  drive_folder: "[fill in]"
+  asset_folder: "[fill in]"
+
+tools:
+  scheduler: "[fill in — the ~~scheduler in use, e.g. Buffer]"
+  scheduler_account: "[fill in]"
+  design: "[fill in — the ~~design tool in use]"
+  design_templates: "[fill in — where the fillable templates live]"
+  chat: "[fill in — the ~~chat platform the team uses]"
+  mailbox: "[fill in — the email account to triage]"
+
+approval:
+  operator: "[fill in — name and email of the human who approves]"
+  surface: "[fill in — where the approval list is delivered]"
+  tier1_auto: false            # keep false until the system has run cleanly for a month
+
+runs:                          # times are LOCAL to company.timezone
+  weekly_plan:
+    enabled: true
+    day: monday
+    at: "06:00"
+  daily_desk:
+    enabled: true
+    days: weekdays
+    at: "07:00"
+  daily_sweep:
+    enabled: true
+    days: weekdays
+    at: "17:00"
+  weekly_read:
+    enabled: true
+    day: friday
+    at: "16:00"
+  monthly_report:
+    enabled: true
+    day_of_month: 1
+    at: "09:00"
+
+metrics:
+  north_star: "[fill in — the one number that matters]"
+  secondary: []
+  analytics_source: "[fill in — screenshots | scheduler export | api]"
+  reporting_to: "[fill in — who reads the monthly report]"
+
+risk_flags: []
+  # Free-text warnings every run must respect. Examples:
+  # - "X account suspended Apr 2026, restored on appeal — no automated activity, conservative posting only"
+  # - "Instagram disconnected from scheduler — verify before scheduling"

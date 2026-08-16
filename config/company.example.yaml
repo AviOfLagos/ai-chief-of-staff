@@ -1,0 +1,135 @@
+// A completed example, for reference only. Fictional company.
+// Copy company.yaml (not this file) and fill it in via the `setup` skill.
+
+company:
+  name: "Meridian Bookkeeping"
+  one_liner: "Monthly bookkeeping and management accounts for independent trades businesses."
+  what_we_sell: "A fixed-fee monthly bookkeeping service with a named accountant."
+  website: "https://meridianbooks.example"
+  stage: launched
+  timezone: "Europe/London"
+  working_hours: "09:00-17:30"
+  currency: "GBP"
+
+audience:
+  primary:
+    who: "Owner-operators of trades businesses, 3-20 staff — electricians, plumbers, builders."
+    problem_we_solve: "They do the books at 11pm on a Sunday and still fear the VAT deadline."
+    buying_trigger: "A late filing penalty, a VAT surprise, or losing the bookkeeper they had."
+    where_they_are: "Facebook trade groups, YouTube, industry forums. Not LinkedIn."
+  secondary:
+    who: "Accountancy practices wanting to outsource overflow"
+    problem_we_solve: "Capacity spikes at quarter end."
+  never_sell_to: "Pre-revenue startups and anyone wanting one-off tax advice."
+  deal_size: "£250-600/month"
+  sales_cycle: "2-6 weeks"
+
+positioning:
+  wedge: "A named human who picks up the phone — not a portal and a chatbot."
+  proof: "Average client tenure 4.1 years; every client has a direct mobile number."
+  competitors:
+    - "Cloud-first bookkeeping apps with no human contact"
+    - "Local high-street practices with no fixed pricing"
+  do_not_say: "Never promise a specific tax saving. Never imply we give regulated tax advice."
+
+voice:
+  spelling: british
+  tone: "plain, unhurried, unpatronising"
+  we_say: "books, filing, deadline, sorted, straight answer"
+  banned_words: "solutions, leverage, seamless, revolutionise, game-changing"
+  email_signoff: "Best, the Meridian team"
+  reference_accounts:
+    - "@honest_trades_uk"
+
+pillars:
+  - name: Education
+    intent: "Answer the questions owners are too embarrassed to ask their accountant."
+    share: 40
+  - name: Proof / case study
+    intent: "Real clients, real numbers, named where permitted."
+    share: 20
+  - name: Point of view
+    intent: "Where we disagree with the industry — usually about pricing transparency."
+    share: 20
+  - name: Product
+    intent: "How the service actually works. Low frequency, high clarity."
+    share: 10
+  - name: Company news
+    intent: "Hires, milestones. Rare."
+    share: 10
+
+channels:
+  - platform: Facebook
+    handle: "meridianbooks"
+    purpose: "Where the audience actually is. Community answers and long-form posts."
+    cadence: "4 per week"
+    publishing: scheduled
+    notes: "Trade groups drive most inbound. Comments matter more than posts."
+  - platform: YouTube
+    handle: "@meridianbooks"
+    purpose: "Search-driven education. One evergreen explainer per fortnight."
+    cadence: "2 per month"
+    publishing: manual
+    notes: "Video production is the bottleneck, not ideas."
+  - platform: Newsletter
+    handle: "meridian-monthly"
+    purpose: "Deadline reminders. The single best retention tool we have."
+    cadence: "monthly"
+    publishing: scheduled
+    notes: ""
+
+workspace:
+  notion_os_page: "https://notion.so/meridian-operating-system"
+  content_calendar_db: "https://notion.so/meridian-content-calendar"
+  knowledge_base_db: "https://notion.so/meridian-knowledge-base"
+  tasks_db: "https://notion.so/meridian-tasks"
+  contacts_db: "https://notion.so/meridian-contacts"
+  automation_registry_db: "https://notion.so/meridian-automation-registry"
+  drive_folder: "Meridian Operations"
+  asset_folder: "Meridian Operations/Assets"
+
+tools:
+  scheduler: "Buffer"
+  scheduler_account: "social@meridianbooks.example"
+  design: "Canva"
+  design_templates: "Meridian brand templates folder in Canva"
+  chat: "WhatsApp"
+  mailbox: "hello@meridianbooks.example"
+
+approval:
+  operator: "Ruth Ellery <ruth@meridianbooks.example>"
+  surface: "WhatsApp, one numbered list per run"
+  tier1_auto: false
+
+runs:
+  weekly_plan:
+    enabled: true
+    day: monday
+    at: "06:00"
+  daily_desk:
+    enabled: true
+    days: weekdays
+    at: "07:30"
+  daily_sweep:
+    enabled: true
+    days: weekdays
+    at: "17:00"
+  weekly_read:
+    enabled: true
+    day: friday
+    at: "16:00"
+  monthly_report:
+    enabled: true
+    day_of_month: 1
+    at: "09:00"
+
+metrics:
+  north_star: "Qualified enquiries per month"
+  secondary:
+    - "Newsletter open rate"
+    - "Facebook group comments answered within 24h"
+  analytics_source: screenshots
+  reporting_to: "Ruth Ellery, and the two co-directors"
+
+risk_flags:
+  - "Regulated sector — never phrase educational content as personalised tax advice."
