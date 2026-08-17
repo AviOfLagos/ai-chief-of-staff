@@ -1,2 +1,9 @@
 .DS_Store
 *.log
+
+# Per-company configs never ship. Only the blank template and the fictional
+# example are tracked. A real company's config contains positioning, risk flags
+# and workspace URLs — it belongs in that company's own workspace, not here.
+config/*.yaml
+!config/company.yaml
+!config/company.example.yaml

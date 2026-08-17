@@ -1,6 +1,6 @@
 {
   "name": "ai-chief-of-staff",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Runs the content, comms and growth operations of a small company on a schedule. Pairs with the AI Chief of Staff Notion workspace: Notion holds the record, this plugin does the work.",
   "keywords": [
     "content-operations",

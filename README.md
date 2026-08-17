@@ -47,9 +47,25 @@ Nothing runs unattended until that dry run is approved.
 
 ## Adding another company
 
-Duplicate the workspace page, rewrite the Company Profile, and run `setup` again against a fresh `config/company.yaml`.
+Duplicate the workspace page, rewrite the Company Profile, and run `setup` again against a fresh config.
 
 Nothing in `skills/` changes. If you ever find yourself editing a skill for one company, something belongs in the config that is not there yet.
+
+Per-company configs are gitignored deliberately — `config/company.yaml` (blank) and `config/company.example.yaml` (fictional) are the only ones tracked. A real config carries positioning, risk flags and workspace URLs; it belongs in that company's workspace, not in a shared repo.
+
+## Sharing this with someone else
+
+Three ways, depending on who they are.
+
+**Send them the `.plugin` file.** They click install. No git, no terminal, nothing technical. Best for an operator who just needs to run it.
+
+**Point them at the repo.** They clone it, and Claude Code reads `CLAUDE.md` automatically. Best for a developer, or if you want to track changes over time.
+
+**Publish it to a plugin marketplace** if your organisation runs one, so it appears alongside your other internal plugins.
+
+In all three cases their setup is the same: install or clone, connect their own accounts through OAuth, run the `setup` skill. There are no API keys, no environment variables and no secrets anywhere in this repo — every connector authenticates per-user in the app. That is why it is safe to share openly, including outside your organisation.
+
+What they will *also* need, separately from this repo: their own duplicate of the *AI Chief of Staff — Operating System* workspace page. This plugin is the worker; that page is the record. One without the other does nothing.
 
 ## What stays human
 
