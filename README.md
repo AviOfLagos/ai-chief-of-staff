@@ -53,19 +53,40 @@ Nothing in `skills/` changes. If you ever find yourself editing a skill for one 
 
 Per-company configs are gitignored deliberately — `config/company.yaml` (blank) and `config/company.example.yaml` (fictional) are the only ones tracked. A real config carries positioning, risk flags and workspace URLs; it belongs in that company's workspace, not in a shared repo.
 
-## Sharing this with someone else
+## Installing
 
-Three ways, depending on who they are.
+This repo is its own marketplace, so installing is two steps and updates come for free afterwards.
 
-**Send them the `.plugin` file.** They click install. No git, no terminal, nothing technical. Best for an operator who just needs to run it.
+```bash
+/plugin marketplace add avioflagos/ai-chief-of-staff
+/plugin install ai-chief-of-staff@avioflagos
+```
 
-**Point them at the repo.** They clone it, and Claude Code reads `CLAUDE.md` automatically. Best for a developer, or if you want to track changes over time.
+In the Cowork desktop app the same thing is done through the plugin browser: **Discover** → add the marketplace → install.
 
-**Publish it to a plugin marketplace** if your organisation runs one, so it appears alongside your other internal plugins.
+Then: connect your own accounts, and run the `setup` skill.
 
-In all three cases their setup is the same: install or clone, connect their own accounts through OAuth, run the `setup` skill. There are no API keys, no environment variables and no secrets anywhere in this repo — every connector authenticates per-user in the app. That is why it is safe to share openly, including outside your organisation.
+There are no API keys, no environment variables and no secrets anywhere in this repo — every connector authenticates per user in the app. That is why it is safe to share openly, including outside the organisation.
 
-What they will *also* need, separately from this repo: their own duplicate of the *AI Chief of Staff — Operating System* workspace page. This plugin is the worker; that page is the record. One without the other does nothing.
+One thing this repo does not contain and you will also need: your own duplicate of the *AI Chief of Staff — Operating System* workspace page. This plugin is the worker; that page is the record. Either alone does nothing.
+
+## Updates
+
+`plugin.json` deliberately has **no `version` field**. That makes installs pin to the commit SHA rather than a version number, so every push to `main` is detected as a new version — no manual bump, no republishing.
+
+Two things to know:
+
+**Auto-update is off by default for third-party marketplaces.** Each user turns it on once: `/plugin` → **Marketplaces** → select this marketplace → enable auto-update. Without it they run `/plugin marketplace update avioflagos` when they want the latest.
+
+**Updates never apply mid-session.** Claude Code checks in the background shortly after startup, but a running session keeps whatever loaded at start. New versions come in on `/reload-plugins` or the next restart. So "automatic" means *arrives without being asked for*, not *changes under you while working* — which is the behaviour you want for something that posts publicly.
+
+Because every commit to `main` ships, develop on branches and treat merging as releasing. `CHANGELOG.md` is dated rather than versioned for the same reason.
+
+## Contributing
+
+Issues and pull requests welcome. `CHANGELOG.md` records what changed and when.
+
+Anything company-specific belongs in a config, never in a skill. If a change would only make sense for one company, it is a config field that does not exist yet — add the field instead.
 
 ## What stays human
 

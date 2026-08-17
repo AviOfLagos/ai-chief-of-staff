@@ -1,13 +1,18 @@
 {
   "name": "ai-chief-of-staff",
-  "version": "0.1.1",
   "description": "Runs the content, comms and growth operations of a small company on a schedule. Pairs with the AI Chief of Staff Notion workspace: Notion holds the record, this plugin does the work.",
+  "author": {
+    "name": "Avi (David Olatunji)",
+    "url": "https://avi.nexprove.com"
+  },
+  "homepage": "https://github.com/avioflagos/ai-chief-of-staff",
+  "repository": "https://github.com/avioflagos/ai-chief-of-staff",
+  "license": "MIT",
   "keywords": [
     "content-operations",
     "social-media",
     "chief-of-staff",
     "marketing",
     "automation"
-  ],
-  "license": "MIT"
+  ]
 }

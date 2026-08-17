@@ -1,0 +1,27 @@
+{
+  "name": "avioflagos",
+  "description": "Operating systems for running small companies with an AI chief of staff.",
+  "owner": {
+    "name": "Avi (David Olatunji)",
+    "url": "https://avi.nexprove.com"
+  },
+  "plugins": [
+    {
+      "name": "ai-chief-of-staff",
+      "displayName": "AI Chief of Staff",
+      "description": "Runs the content, comms and growth operations of a small company on a schedule. Company-agnostic: one config file changes per company, nothing else does. Pairs with the AI Chief of Staff Notion workspace.",
+      "source": "./",
+      "homepage": "https://github.com/avioflagos/ai-chief-of-staff",
+      "repository": "https://github.com/avioflagos/ai-chief-of-staff",
+      "license": "MIT",
+      "category": "productivity",
+      "keywords": [
+        "content-operations",
+        "social-media",
+        "chief-of-staff",
+        "marketing",
+        "automation"
+      ]
+    }
+  ]
+}
