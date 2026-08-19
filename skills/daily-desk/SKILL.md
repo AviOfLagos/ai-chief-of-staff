@@ -15,6 +15,8 @@ Everything the operator needs to start the day, in one place, answerable in one 
 
 Read `config/company.yaml` and the Knowledge Base first.
 
+Then read the Decision Queue and apply any answered rows, per CLAUDE.md. Do this before the checks below — an answered row may change what there is to check.
+
 ## 1. Inbox
 
 Read the mailbox at `tools.mailbox`. Ignore automated mail, receipts and newsletters unless they contain something actionable.
@@ -35,6 +37,12 @@ Pull today's pieces from the Content Calendar.
 - Confirm the destination channel is actually connected at the scheduler. Channels disconnect silently and queued content then goes nowhere.
 - Flag anything scheduled for today that is still unapproved.
 - For manual-publish channels, hand over a ready-to-post package: file, caption, hashtags, cover frame, and the posting window.
+
+**Verify assets, do not trust the status field.** For each piece with `Asset status` = `exported`, resolve `Asset link` (or `asset_path`) against Drive and confirm the file exists, is the right type, and is not empty. Only then set `verified`. If it does not resolve, set `blocked`, write why into `notes_to_designer`, and raise it in the Decision Queue.
+
+Anything sitting at `ready_for_design` past its publish date means no design run was dispatched — that is a `design-run` problem, not a missing file.
+
+This is the same rule as checking the destination rather than the Status column. Both failures are silent, and silent failures are the ones that cost a week.
 
 ## 3. Engagement shortlist
 
@@ -76,3 +84,7 @@ One numbered list, in this order:
 Then, in one line: what could not be checked today and why.
 
 Keep it tight. If it takes more than ten minutes to read, cut detail, not decisions.
+
+Write every item needing a human answer to the Decision Queue as its own row. Set `Raised by` to this run, `Raised` to today, `Needed by` to the date after which the decision stops being useful, and `Tier` per the approval tiers. Put the full draft in `Draft` so the decision can be made without opening anything else. Wire `Blocked by` where one decision genuinely gates another.
+
+The prose output is then just: the numbered list, and the queue link.

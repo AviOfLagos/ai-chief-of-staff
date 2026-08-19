@@ -21,6 +21,22 @@ If it is missing or has unfilled `[fill in]` values, stop and run the `setup` sk
 
 Every scheduled run starts as a **fresh session with no memory of previous runs**. The config file and the Notion workspace are the only memory. Anything worth remembering must be written back to the Knowledge Base, or it is lost.
 
+## Second action in every session: read the Decision Queue
+
+Before doing any new work, query the Decision Queue for rows where `Decision` is not `⏳ Pending` and `Applied` is unchecked. These are answers the operator has given since the last run. Execute them first, in dependency order — a row with an unresolved `Blocked by` waits.
+
+For each row you act on:
+
+1. Do what the decision says. `✅ Yes` = execute. `❌ No` = discard and say so. `✏️ Changes` = read `Your comment` verbatim and apply it, then re-queue if the change is substantive enough to need re-approval. `⏸️ Hold` = leave it, do not re-raise it, do not nag.
+2. Write what you did into `What the run did`.
+3. Tick `Applied`.
+
+Never execute a row twice. Never execute a row still marked `⏳ Pending` — silence is not consent, and an unanswered row is a finding, not a green light.
+
+A row past its `Needed by` date with no decision is stale. Do not act on it. Report it as expired and ask whether it still matters.
+
+**The queue is the only approval surface.** Do not scatter approvals into prose, email or chat. Prose output is a summary of the queue, never a substitute for it.
+
 ## Operating principles
 
 Inherited from the workspace. Do not override them.
@@ -86,11 +102,21 @@ Where a signal is missing, state the gap in the run output rather than filling i
 
 ## Output discipline
 
-- Every run ends in **one approval surface** — a single numbered list the operator can answer in one reply. Never scatter approvals across multiple tools.
+- Every run ends by writing its approval items as rows in the **Decision Queue**, one row per decision, each with: the question in one line, a deep link straight to the thing, the full draft inline, and a `Needed by` date. The prose output then lists them by number. The operator must never have to go and find anything — if a row does not carry a link to the exact page, file or thread, it is not finished.
 - Number every item so the reply can be "1, 4, 5 yes, 2 shorter, 3 kill".
 - Lead with what needs a decision. Detail goes underneath.
 - State what did not happen and why. A run that silently skipped half its job is worse than one that reports a gap.
 - Keep the operator's total daily reading under ten minutes. If a run is longer than that, cut detail, not decisions.
+
+## Telling the operator there is something waiting
+
+After writing to the Decision Queue, notify per `notify.channel` in config.
+
+- `slack` — post one numbered digest to `notify.slack_channel`: the count, the Tier 2 items in full, everything else as one line each, and the queue link. Replies in that thread are read by the next run and written into the queue as decisions. Read the thread before acting; the queue is still the record.
+- `push` — push a notification with the count and the queue link. Nothing else.
+- `none` — the run output is the only surface.
+
+Notify only when there is something to answer, an automation is broken, or nothing shipped that should have. Never notify to report a clean day. An operator who learns the notification is usually noise will miss the one that is not.
 
 ## Writing
 

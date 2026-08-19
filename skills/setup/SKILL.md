@@ -21,7 +21,7 @@ Ask whether the company already has an *AI Chief of Staff — Operating System* 
 
 **If yes:** get the URL. Read it and its child databases. Record every database URL for the config.
 
-**If no:** create it. It needs a Company Profile page, an Operating Manual page, and five databases: Tasks, Contacts & CRM, Automation Registry, Knowledge Base, Content Calendar. Schemas are in `references/workspace-schema.md` — build them exactly, because every run depends on those property names.
+**If no:** create it. It needs a Company Profile page, an Operating Manual page, and six databases: Tasks, Contacts & CRM, Automation Registry, Knowledge Base, Content Calendar, Decision Queue. Schemas are in `references/workspace-schema.md` — build them exactly, because every run depends on those property names.
 
 Never build a parallel structure alongside an existing one. One source of truth per thing.
 
@@ -40,6 +40,8 @@ Ask with AskUserQuestion, grouped, a few at a time. Do not ask everything at onc
 **Channels.** Which platforms, which handles, and — critically — *a distinct purpose per channel*. If two channels have the same purpose, push back: cross-posting the same thing everywhere is why most content programmes fail. Cadence per channel. Which publish through a scheduler and which are manual.
 
 **Rhythm and approval.** Who approves. Where the approval list should be delivered. What times the runs should fire, in local time.
+
+**Design.** Is a design agent working this calendar? If yes, get the three locations it needs — calendar source, asset input folder, publish target — and record them under `design_agent`. If no, set `design_agent.enabled` to false and the weekly plan fills templates itself. Do not leave this ambiguous: briefing into a void and filling templates twice are both silent failures.
 
 **Risk.** Any account with a prior suspension, strike, or appeal. Any regulatory constraint. Anything the operator is nervous about. Record these verbatim in `risk_flags` — every run reads them.
 
@@ -71,6 +73,7 @@ Check each of these and report a pass or fail per line. Do not assume anything w
 - Whether the scheduler has the stated channels **currently connected**. Channels disconnect silently; a disconnected channel means content is queued into nothing.
 - Whether the scheduler's plan covers the number of channels required.
 - Whether any platform API the company relies on is in good standing — expired billing and lapsed subscriptions kill metrics quietly.
+- Whether `design_agent.publish_target` exists and is writable, when a design agent is enabled. Files with nowhere to land are worse than no files.
 - Whether analytics can be read at all. If not, set `metrics.analytics_source` to `screenshots` and tell the operator what to send and when.
 
 Report failures plainly. A run that publishes into a disconnected channel is worse than no run.
@@ -80,6 +83,8 @@ Report failures plainly. A run that publishes into a disconnected channel is wor
 **Schedule.** Create one scheduled task per enabled run. Conversion rules and the exact trigger prompt format are in `references/scheduling.md` — follow it precisely, because each firing starts a fresh session with no memory of this conversation.
 
 **Register.** Add every scheduled run to the Automation Registry with its owner, schedule, what it produces, and what breaks if it fails. An automation that is not registered does not exist and nobody will fix it.
+
+**Prove the loop.** Write one throwaway row into the Decision Queue, have the operator answer it, and confirm a run reads the answer back and ticks `Applied`. Until that round trip works the system can only talk, not listen — and every other check is beside the point.
 
 **Dry run.** Run `weekly-plan` once, live, with the operator present. Walk them through the approval list. Fix what is wrong. Only then let the schedule take over.
 

@@ -34,6 +34,11 @@ That matters because every scheduled run starts as a fresh session with no memor
 | `daily-sweep` | Each working evening | Did it ship, anything on fire, anything broken, tomorrow pre-flighted |
 | `weekly-read` | End of week | Performance analysis, the four standing review questions, learnings written back to the Knowledge Base |
 | `monthly-report` | Monthly | The stakeholder report that answers "was this worth it?" |
+| `design-run` | On demand | Dispatches briefed rows to the design agent and reconciles the manifest back |
+
+Every run reads the **Decision Queue** before doing anything and writes its approval items back into it as rows. That queue is the two-way channel: runs ask there, the operator answers there, and the next run reads the answer back and ticks it off. Without it a run writes into the workspace and nothing reads the reply out, so the same decision gets raised forever.
+
+Asset production hands off through the Content Calendar on a status ladder, with each side writing only its own steps. The design agent does not self-trigger — `design-run` sends it a batch and reads its manifest back. It will block a row rather than invent a metric or generate an image, which is the behaviour you want. Full contract in `docs/DESIGN-AGENT.md`.
 
 Plus `setup`, which onboards a company and schedules the rest.
 
@@ -82,6 +87,10 @@ Two things to know:
 
 Because every commit to `main` ships, develop on branches and treat merging as releasing. `CHANGELOG.md` is dated rather than versioned for the same reason.
 
+## Publishing
+
+`docs/PUBLISHING.md` is the runbook for pushing this repo and making it findable — preflight checks, the exact repo description and topic list, and how to verify the marketplace actually resolves for other people.
+
 ## Contributing
 
 Issues and pull requests welcome. `CHANGELOG.md` records what changed and when.
@@ -116,8 +125,12 @@ CLAUDE.md                    behaviour contract — principles, approval tiers, 
 CONNECTORS.md                which tool categories this expects
 config/company.yaml          THE ONLY per-company file
 config/company.example.yaml  a completed example
-skills/                      setup + the five runs
+skills/                      setup, the five runs, design-run
 docs/RUNBOOK.md              when things break
+docs/DESIGN-AGENT.md         the design side of the asset handoff
+docs/PUBLISHING.md           how to push this repo and make it findable
+LICENSE                      MIT
+CHANGELOG.md                 what changed, dated
 ```
 
 ## Principles

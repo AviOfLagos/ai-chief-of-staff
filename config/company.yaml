@@ -74,6 +74,7 @@ workspace:
   tasks_db: "[fill in]"
   contacts_db: "[fill in]"
   automation_registry_db: "[fill in]"
+  decision_queue_db: "[fill in — the 🔔 Decision Queue database]"
   drive_folder: "[fill in]"
   asset_folder: "[fill in]"
 
@@ -85,10 +86,25 @@ tools:
   chat: "[fill in — the ~~chat platform the team uses]"
   mailbox: "[fill in — the email account to triage]"
 
+design_agent:
+  enabled: false                # true only when a design agent works this calendar
+  calendar_source: "[fill in — notion://<database-id> or gdrive://<file-id>]"
+  asset_input: "[fill in — gdrive://<folder-id>; supplied photographs and logos]"
+  publish_target: "[fill in — gdrive://<folder-id>; where approved exports land]"
+  max_items_per_run: 12         # a 4-slide carousel counts as 4. Do not raise past 15.
+  brand_assets: "[fill in — where logo and brand files live]"
+  design_system: "[fill in — the bound design system]"
+
 approval:
   operator: "[fill in — name and email of the human who approves]"
   surface: "[fill in — where the approval list is delivered]"
   tier1_auto: false            # keep false until the system has run cleanly for a month
+
+notify:
+  channel: "[fill in — slack | push | none]"
+  slack_channel: "[fill in — e.g. #chief-of-staff, or 'none']"
+  reply_window_hours: 14        # how long a run waits before calling a row stale
+  push_on: [decisions_pending, broken_automation, nothing_shipped]
 
 runs:                          # times are LOCAL to company.timezone
   weekly_plan:

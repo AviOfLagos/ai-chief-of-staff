@@ -85,6 +85,7 @@ workspace:
   tasks_db: "https://notion.so/meridian-tasks"
   contacts_db: "https://notion.so/meridian-contacts"
   automation_registry_db: "https://notion.so/meridian-automation-registry"
+  decision_queue_db: "https://notion.so/meridian-decision-queue"
   drive_folder: "Meridian Operations"
   asset_folder: "Meridian Operations/Assets"
 
@@ -96,10 +97,25 @@ tools:
   chat: "WhatsApp"
   mailbox: "hello@meridianbooks.example"
 
+design_agent:
+  enabled: true
+  calendar_source: "notion://meridian-content-calendar"
+  asset_input: "gdrive://meridian-supplied-assets"
+  publish_target: "gdrive://meridian-approved-exports"
+  max_items_per_run: 12
+  brand_assets: "Meridian Operations/Brand"
+  design_system: "Modernist"
+
 approval:
   operator: "Ruth Ellery <ruth@meridianbooks.example>"
   surface: "WhatsApp, one numbered list per run"
   tier1_auto: false
+
+notify:
+  channel: push
+  slack_channel: none
+  reply_window_hours: 14
+  push_on: [decisions_pending, broken_automation, nothing_shipped]
 
 runs:
   weekly_plan:

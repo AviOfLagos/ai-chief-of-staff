@@ -15,6 +15,8 @@ The document that answers the only question a stakeholder actually asks: *was th
 
 Written for whoever is named in `metrics.reporting_to`. Read `config/company.yaml`, the Knowledge Base, and the last four weekly reads before starting.
 
+Then read the Decision Queue and apply any answered rows, per CLAUDE.md. Do this before the checks below — an answered row may change what there is to check.
+
 ## Know the reader
 
 A founder, a client and a marketing director each want different things. Before writing, establish which:
@@ -58,3 +60,7 @@ Produce the report as a document in `workspace.drive_folder`, then deliver the f
 **This is a Tier 2 output.** It goes to the operator for review and it does not go to the stakeholder until they approve and send it. Draft the covering email too, but do not send it.
 
 Finish by telling the operator the one thing in the report most likely to be challenged, and how to answer it.
+
+Write every item needing a human answer to the Decision Queue as its own row. Set `Raised by` to this run, `Raised` to today, `Needed by` to the date after which the decision stops being useful, and `Tier` per the approval tiers. Put the full draft in `Draft` so the decision can be made without opening anything else. Wire `Blocked by` where one decision genuinely gates another.
+
+The prose output is then just: the numbered list, and the queue link.

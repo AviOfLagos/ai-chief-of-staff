@@ -50,6 +50,36 @@ Check that voice entries exist and are current. Then check whether `weekly-read`
 
 Re-seed voice from recent approved posts rather than from the original brief. What the company actually publishes beats what it once said it would.
 
+## The same decision keeps getting raised
+
+The queue is being written to but never read back. Check that runs are actually querying the Decision Queue as their second action, and that answered rows are getting `Applied` ticked.
+
+An answered row with `Applied` unticked will be executed again on the next run. An unticked row that was already acted on is the one genuine double-execution risk in the system — if you see duplicate work, look here first.
+
+## Rows are answered but nothing happens
+
+Check `Needed by`. A row past its date is stale by design and runs will not act on it — they report it as expired instead. That is correct behaviour, not a bug: a decision made about last Tuesday's post should not fire next month.
+
+Also check `Blocked by`. A row whose blocker is still `⏳ Pending` waits, correctly.
+
+## Assets stuck at ready_for_design
+
+No design run was dispatched. The design agent does not self-trigger and does not poll — it only acts on a run instruction, so a briefed calendar sits untouched forever until `design-run` sends one.
+
+If there is no design agent at all, `design_agent.enabled` should be false, and `weekly-plan` fills templates itself rather than briefing. Briefing into a void is the failure this status catches.
+
+## Rows keep coming back blocked
+
+Almost always a missing field the agent will not invent — most often `metric_value` on a stat card. The agent blocks rather than guessing a number, which is correct and not a bug.
+
+Fix it in the calendar, set the row to `revise`, and dispatch only that row. `design-run` step 3 is supposed to catch these before dispatch; if the same field keeps reaching the agent, that pre-flight check is being skipped.
+
+## Assets marked Ready but nothing publishes
+
+`Asset link` is a folder link, a Canva edit link, or a dead link. The `Ready` → `Verified` step exists precisely to catch this: a run resolves the link against Drive before trusting it.
+
+If pieces are going out with `Ready` and never `Verified`, the verification step is being skipped, and you will find out at publish time instead.
+
 ## The config and the workspace disagree
 
 The config wins. Correct the Company Profile to match, then work out how they diverged — usually someone edited one and not the other.

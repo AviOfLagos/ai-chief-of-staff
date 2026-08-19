@@ -17,6 +17,8 @@ The critical step is the last one: **write conclusions back into the Knowledge B
 
 Read `config/company.yaml` and the existing Knowledge Base entries first.
 
+Then read the Decision Queue and apply any answered rows, per CLAUDE.md. Do this before the checks below — an answered row may change what there is to check.
+
 ## 1. Gather the numbers
 
 Per `metrics.analytics_source`:
@@ -76,3 +78,7 @@ Then adjust: update pillar shares in `config/company.yaml` where the evidence ju
 - **What we could not measure**, and what it would take to fix.
 
 Keep it under 500 words. The operator should finish it knowing exactly what is different about next week.
+
+Write every item needing a human answer to the Decision Queue as its own row. Set `Raised by` to this run, `Raised` to today, `Needed by` to the date after which the decision stops being useful, and `Tier` per the approval tiers. Put the full draft in `Draft` so the decision can be made without opening anything else. Wire `Blocked by` where one decision genuinely gates another.
+
+The prose output is then just: the numbered list, and the queue link.
